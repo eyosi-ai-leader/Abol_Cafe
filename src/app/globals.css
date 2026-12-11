@@ -1,0 +1,92 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-cream: #f6efe4;
+  --color-cream-2: #ebdfcc;
+  --color-espresso: #2b1d14;
+  --color-terra: #c8702a;
+  --color-night: #10231f;
+  --color-night-2: #17332d;
+  --color-gold: #e3b04b;
+  --color-berbere: #b3362b;
+
+  --font-serif: var(--font-fraunces), Georgia, serif;
+  --font-sans: var(--font-manrope), system-ui, sans-serif;
+  --font-am: var(--font-ethiopic), var(--font-manrope), sans-serif;
+
+  --animate-marquee: marquee 28s linear infinite;
+
+  @keyframes marquee {
+    to { transform: translateX(-50%); }
+  }
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+
+  body {
+    @apply bg-cream text-espresso font-sans antialiased;
+    line-height: 1.6;
+    padding-bottom: 84px;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.06;
+    z-index: 100;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  h1, h2, h3 {
+    @apply font-serif;
+    font-weight: 400;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+  }
+
+  h1 { font-size: clamp(2.8rem, 8vw, 6.2rem); }
+  h2 { font-size: clamp(2rem, 5vw, 3.6rem); }
+  em { @apply italic text-terra; }
+  section { padding: 96px 0; }
+
+  @media (max-width: 820px) {
+    section { padding: 68px 0; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+  }
+}
+
+@layer components {
+  .wrap {
+    max-width: 1180px;
+    margin-inline: auto;
+    padding-inline: 22px;
+  }
+
+  .eyebrow {
+    @apply text-terra uppercase font-bold;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    margin-bottom: 14px;
+  }
+
+  .btn {
+    @apply inline-flex items-center gap-2 rounded-full font-bold cursor-pointer bg-espresso text-cream border-2 border-espresso;
+    padding: 14px 26px;
+    font-size: 0.95rem;
+    transition: 0.25s;
+  }
+
+  .btn:hover {
+    @apply bg-terra border-terra;
+    transform: translateY(-2px);
+  }
+
+  .btn-ghost { background: transparent; color: inherit; }
+  .btn-ghost:hover { @apply bg-espresso border-espresso text-cream; }
+}
